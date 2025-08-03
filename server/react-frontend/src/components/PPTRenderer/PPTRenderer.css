@@ -1,0 +1,78 @@
+/* PPTRenderer.css - Styles for the PPT Rendering Engine */
+
+.ppt-renderer {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.ppt-viewport {
+  width: 90%;
+  height: 80%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ppt-controls {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ppt-control-btn {
+  padding: 8px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background-color: #0052cc;
+  color: #fff;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.ppt-control-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.ppt-slide-indicator {
+  font-size: 18px;
+}
+
+.ppt-thumbnails {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.ppt-thumbnail {
+  width: 80px;
+  height: 45px;
+  margin: 0 5px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background-color: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.ppt-thumbnail.active {
+  border-color: #0052cc;
+}
+
+.ppt-thumbnail:hover {
+  background-color: #ddd;
+}
+

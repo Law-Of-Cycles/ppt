@@ -1,0 +1,83 @@
+{
+  "id": "template_creative",
+  "name": "Creative Template",
+  "description": "A vibrant and playful template for creative projects, emphasizing unique layouts and colorful designs.",
+  "category": "creative",
+  "thumbnail": "creative-thumbnail.png",
+  "theme": {
+    "colors": {
+      "primary": "#FF69B4",
+      "secondary": "#8A2BE2",
+      "accent": "#FFD700",
+      "background": "#FFFFFF",
+      "text": "#4B0082",
+      "titleText": "#FF1493",
+      "subtitleText": "#800080",
+      "border": "#E6E6FA",
+      "shadow": "#8B008B33"
+    },
+    "fonts": {
+      "heading": "Comic Sans MS",
+      "body": "Verdana"
+    },
+    "animations": {
+      "slideTransition": "zoom",
+      "elementAnimation": "bounce"
+    }
+  },
+  "layouts": [
+    {
+      "type": "title",
+      "name": "Title Slide",
+      "description": "A slide for main titles.",
+      "components": [
+        {
+          "id": "title-main",
+          "type": "text",
+          "position": {
+            "x": 10,
+            "y": 10,
+            "width": 80,
+            "height": 20
+          },
+          "style": {
+            "fontSize": 38,
+            "fontFamily": "Comic Sans MS",
+            "fontWeight": "bold",
+            "color": "#FF69B4",
+            "textAlign": "center"
+          },
+          "placeholder": "Enter title here"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image Slide",
+      "description": "A slide designed to showcase images prominently.",
+      "components": [
+        {
+          "id": "main-image",
+          "type": "image",
+          "position": {
+            "x": 5,
+            "y": 20,
+            "width": 90,
+            "height": 60
+          },
+          "placeholder": "Insert image here"
+        }
+      ]
+    }
+  ],
+  "defaultSlideSize": {
+    "width": 1024,
+    "height": 768
+  },
+  "metadata": {
+    "author": "Template Designer",
+    "version": "1.0",
+    "createdAt": "2025-08-05",
+    "tags": ["creative", "art", "design"]
+  }
+}

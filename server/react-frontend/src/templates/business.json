@@ -1,0 +1,89 @@
+{
+  "id": "template_business",
+  "name": "Business Template",
+  "description": "A professional template for business presentations, offering a clean design and suitable layouts.",
+  "category": "business",
+  "thumbnail": "business-thumbnail.png",
+  "theme": {
+    "colors": {
+      "primary": "#0052cc",
+      "secondary": "#ffab00",
+      "accent": "#36B37E",
+      "background": "#ffffff",
+      "text": "#172b4d",
+      "titleText": "#0747A6",
+      "subtitleText": "#42526E",
+      "border": "#DFE1E6",
+      "shadow": "#00000033"
+    },
+    "fonts": {
+      "heading": "Arial",
+      "body": "Georgia"
+    },
+    "animations": {
+      "slideTransition": "fade",
+      "elementAnimation": "none"
+    }
+  },
+  "layouts": [
+    {
+      "type": "title",
+      "name": "Title Slide",
+      "description": "A slide for main titles.",
+      "components": [
+        {
+          "id": "title-main",
+          "type": "text",
+          "position": {
+            "x": 10,
+            "y": 10,
+            "width": 80,
+            "height": 20
+          },
+          "style": {
+            "fontSize": 36,
+            "fontFamily": "Arial",
+            "fontWeight": "bold",
+            "color": "#0052cc",
+            "textAlign": "center"
+          },
+          "placeholder": "Enter title here"
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "Content Slide",
+      "description": "A general-purpose content slide.",
+      "components": [
+        {
+          "id": "content-body",
+          "type": "text",
+          "position": {
+            "x": 10,
+            "y": 30,
+            "width": 80,
+            "height": 60
+          },
+          "style": {
+            "fontSize": 18,
+            "fontFamily": "Georgia",
+            "color": "#172b4d",
+            "textAlign": "left"
+          },
+          "placeholder": "Enter content here"
+        }
+      ]
+    }
+  ],
+  "defaultSlideSize": {
+    "width": 1024,
+    "height": 768
+  },
+  "metadata": {
+    "author": "Template Designer",
+    "version": "1.0",
+    "createdAt": "2025-08-05",
+    "tags": ["business", "professional", "corporate"]
+  }
+}
