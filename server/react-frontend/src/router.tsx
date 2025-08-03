@@ -1,10 +1,25 @@
+import { lazy, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import Layout from './components/Layout/Layout';
-import Home from './pages/Home/Home';
-import About from './pages/About/About';
-import Upload from './pages/Upload/Upload';
-import NotFound from './pages/NotFound/NotFound';
-import PPTDemo from './pages/PPTDemo/PPTDemo';
+
+// Lazy load page components for better performance
+const Home = lazy(() => import('./pages/Home/Home'));
+const PPTDemo = lazy(() => import('./pages/PPTDemo/PPTDemo'));
+const About = lazy(() => import('./pages/About/About'));
+const Upload = lazy(() => import('./pages/Upload/Upload'));
+const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
+
+// Loading component
+const Loading = () => (
+  <div style={{ 
+    display: 'flex', 
+    justifyContent: 'center', 
+    alignItems: 'center', 
+    height: '100vh' 
+  }}>
+    <div>Loading...</div>
+  </div>
+);
 
 const router = createBrowserRouter([
   {
@@ -13,23 +28,43 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <Home />
+          </Suspense>
+        ),
       },
       {
         path: 'about',
-        element: <About />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <About />
+          </Suspense>
+        ),
       },
       {
         path: 'upload',
-        element: <Upload />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <Upload />
+          </Suspense>
+        ),
       },
       {
         path: 'ppt-demo',
-        element: <PPTDemo />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PPTDemo />
+          </Suspense>
+        ),
       },
       {
         path: '*',
-        element: <NotFound />,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <NotFound />
+          </Suspense>
+        ),
       },
     ],
   },

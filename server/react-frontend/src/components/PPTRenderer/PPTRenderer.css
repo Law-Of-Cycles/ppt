@@ -9,6 +9,53 @@
   align-items: center;
   overflow: hidden;
   background: #f0f0f0;
+  position: relative;
+}
+
+.ppt-renderer.fullscreen {
+  background: #000;
+}
+
+/* Progress Bar */
+.ppt-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.ppt-progress-fill {
+  height: 100%;
+  background-color: #0052cc;
+  transition: width 0.3s ease-out;
+}
+
+/* Animation Selector */
+.ppt-animation-selector {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ppt-animation-selector label {
+  margin-right: 8px;
+  font-weight: 500;
+}
+
+.ppt-animation-select {
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
 }
 
 .ppt-viewport {
@@ -17,15 +64,153 @@
   position: relative;
   overflow: hidden;
   border: 1px solid #ccc;
-  background-color: #fff;
+  background-color: #000;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ppt-renderer.fullscreen .ppt-viewport {
+  width: 100%;
+  height: 100%;
+}
+
+/* Animation Classes */
+.ppt-animate-fade-next, .ppt-animate-fade-prev {
+  transition: opacity 0.5s ease-in-out;
+}
+
+.ppt-animate-fade-next.current, .ppt-animate-fade-prev.current {
+  opacity: 1;
+}
+
+.ppt-animate-fade-next.previous, .ppt-animate-fade-prev.previous {
+  opacity: 0;
+}
+
+.ppt-animate-slide-horizontal-next, .ppt-animate-slide-horizontal-prev {
+  transition: transform 0.5s ease-in-out;
+}
+
+.ppt-animate-slide-horizontal-next.current {
+  transform: translateX(0);
+}
+
+.ppt-animate-slide-horizontal-prev.current {
+  transform: translateX(0);
+}
+
+.ppt-animate-slide-horizontal-next.previous {
+  transform: translateX(-100%);
+}
+
+.ppt-animate-slide-horizontal-prev.previous {
+  transform: translateX(100%);
+}
+
+.ppt-animate-slide-vertical-next, .ppt-animate-slide-vertical-prev {
+  transition: transform 0.5s ease-in-out;
+}
+
+.ppt-animate-slide-vertical-next.current {
+  transform: translateY(0);
+}
+
+.ppt-animate-slide-vertical-prev.current {
+  transform: translateY(0);
+}
+
+.ppt-animate-slide-vertical-next.previous {
+  transform: translateY(100%);
+}
+
+.ppt-animate-slide-vertical-prev.previous {
+  transform: translateY(-100%);
+}
+
+.ppt-animate-scale-next, .ppt-animate-scale-prev {
+  transition: transform 0.5s ease-in-out;
+}
+
+.ppt-animate-scale-next.current {
+  transform: scale(1);
+}
+
+.ppt-animate-scale-prev.current {
+  transform: scale(1);
+}
+
+.ppt-animate-scale-next.previous {
+  transform: scale(0.5);
+}
+
+.ppt-animate-scale-prev.previous {
+  transform: scale(1.5);
+}
+
+.ppt-dots-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.ppt-dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  border-radius: 50%;
+  background-color: #ddd;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.ppt-dot.active {
+  background-color: #0052cc;
+}
+
+.ppt-shortcuts-info {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  color: #666;
+  z-index: 10;
+}
+
+.ppt-renderer.fullscreen .ppt-shortcuts-info {
+  display: none;
+}
+
+/* Slide Wrapper for animations */
+.ppt-slide-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ppt-slide-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .ppt-controls {
   margin-top: 10px;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
+  gap: 20px;
+}
+
+.ppt-renderer.fullscreen .ppt-controls {
+  position: absolute;
+  bottom: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+  border-radius: 8px;
 }
 
 .ppt-control-btn {
