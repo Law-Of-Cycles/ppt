@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env
+README.md
+.vscode
+.idea
+.DS_Store
+coverage
+.nyc_output
+react-frontend
+uploads/*
+!uploads/.gitkeep
